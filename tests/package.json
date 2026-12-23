@@ -1,0 +1,19 @@
+{
+  "name": "khmer-tools-tests",
+  "version": "1.0.0",
+  "description": "Unit tests for Khmer Tools Add-on pure functions",
+  "main": "test-runner.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "jest": "^30.5.2"
+  }
+}

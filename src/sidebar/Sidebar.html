@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    /* Sidebar CSS for Khmer Tools Add-on */
+    body {
+      font-family: 'Roboto', 'Khmer UI', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: #f8f9fa;
+      color: #212529;
+      line-height: 1.5;
+    }
+
+    .sidebar-container {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .sidebar-header {
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .sidebar-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #212529;
+    }
+
+    .sidebar-header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #6c757d;
+    }
+
+    .category-section {
+      margin-bottom: 20px;
+    }
+
+    .category-title {
+      font-size: 14px;
+      font-weight: 600;
+      color #495057;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .tool-group {
+      margin-bottom: 12px;
+    }
+
+    .tool-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #495057;
+    }
+
+    .tool-group button {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 13px;
+      background-color: #ffffff;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      color: #212529;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .tool-group button:hover {
+      background-color: #e9ecef;
+      border-color: #adb5bd;
+    }
+
+    .tool-group button:focus {
+      outline: 2px solid #212529;
+      outline-offset: 2px;
+    }
+
+    .tool-group button:active {
+      background-color: #dee2e6;
+    }
+
+    .separator {
+      height: 1px;
+      background-color: #e9ecef;
+      margin: 10px 0;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background-color: #e9ecef;
+      margin: 8px 0;
+    }
+
+    .status-bar {
+      padding-top: 12px;
+      border-top: 1px solid #e9ecef;
+      margin-top: 12px;
+      font-size: 11px;
+      color: #6c757d;
+      text-align: center;
+    }
+
+    .status-bar .language {
+      font-weight: 500;
+      color: #495057;
+    }
+
+    .khmer-text {
+      font-family: 'Khmer UI', 'Autour One', 'Noto Sans Khmer', sans-serif;
+      font-size: 14px;
+      min-height: 20px;
+      padding: 8px;
+      background-color: #ffffff;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      margin: 8px 0;
+      resize: vertical;
+    }
+
+    .message-box {
+      padding: 8px 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .message-box.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .message-box.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .message-box.info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+
+    .message-box.warning {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+
+    @media (max-width: 600px) {
+      .sidebar-container {
+        padding: 8px;
+      }
+
+      .khmer-text {
+        font-size: 12px;
+        padding: 6px;
+      }
+
+      .tool-group button {
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-container">
+    <!-- Header -->
+    <div class="sidebar-header">
+      <h2>ការប្រើប្រាស់ខ្មែន</h2>
+      <p>Khmer Tools - Editor Add-on</p>
+    </div>
+
+    <!-- Language Toggle -->
+    <div style="margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e9ecef;">
+      <label style="font-size: 12px; color: #6c757d;">Language / ភាសា:</label>
+      <select id="languageSelect" style="margin-left: 8px; padding: 4px 8px; font-size: 12px;">
+        <option value="en">English</option>
+        <option value="km">ភាសាខ្មែន</option>
+      </select>
+    </div>
+
+    <!-- Word Processing Section -->
+    <div class="category-section">
+      <div class="category-title">Word Processing</div>
+
+      <div class="tool-group">
+        <label>Justify Text</label>
+        <button onclick="applyJustification('justify')">Justify Full</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Alignment</label>
+        <button onclick="applyAlignment('left')">Left Align</button>
+        <button onclick="applyAlignment('center')">Center</button>
+        <button onclick="applyAlignment('right')">Right Align</button>
+      </div>
+    </div>
+
+    <!-- Khmer Processing Section -->
+    <div class="category-section">
+      <div class="category-title">ការការណ័នាសេវភោនខ្មែន</div>
+
+      <div class="tool-group">
+        <label>Punctuation</label>
+        <button onclick="addSentenceEnding()">។ Sentence End</button>
+        <button onclick="addParagraphEnding()">៕ Paragraph End</button>
+        <button onclick="addClosing()">ៗ Closing</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Normalize</label>
+        <button onclick="normalizePunctuation()">Normalize Punctuation</button>
+        <button onclick="cleanWhitespace()">Clean Whitespace</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Word Spacing</button>
+        <button onclick="addWordSpace()">Add Word Space</button>
+        <button onclick="removeWordSpace()">Remove Word Space</button>
+      </div>
+    </div>
+
+    <!-- Formatting Section -->
+    <div class="category-section">
+      <div class="category-title">Formatting</div>
+
+      <div class="tool-group">
+        <label>Style</label>
+        <button onclick="makeBold()">Bold</button>
+        <button onclick="makeItalic()">Italic</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Color</label>
+        <button onclick="changeFontColor()">Font Color</button>
+        <button onclick="changeBgColor()">Background</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Link</label>
+        <button onclick="addHyperlink()">Add Link</button>
+      </div>
+    </div>
+
+    <!-- Tables Section -->
+    <div class="category-section">
+      <div class="category-title">Tables</div>
+
+      <div class="tool-group">
+        <label>Insert Table</label>
+        <button onclick="insertTable()">Insert Table...</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Row/Column</label>
+        <button onclick="deleteTableRow()">Delete Row</button>
+        <button onclick="deleteTableColumn()">Delete Column</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Add</button>
+        <button onclick="addTableRow()">Add Row</button>
+        <button onclick="addTableColumn()">Add Column</button>
+      </div>
+    </div>
+
+    <!-- Tools Section -->
+    <div class="category-section">
+      <div class="category-title">Tools</div>
+
+      <div class="tool-group">
+        <label>Digit Conversion</label>
+        <button onclick="convertDigits()">Convert Digits</button>
+      </div>
+
+      <div class="tool-group">
+        <label>Khmer Text</label>
+        <button onclick="processKhmerText()">Process Text</button>
+      </div>
+    </div>
+
+    <!-- Help Section -->
+    <div class="category-section">
+      <div class="category-title">Help</div>
+
+      <div class="tool-group">
+        <button onclick="showAbout()">About Khmer Tools</button>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span class="language" id="statusLanguage">English</span>
+    </div>
+  </div>
+
+  <script>
+    // Sidebar JavaScript for Khmer Tools Add-on
+    const texts = {
+      en: {
+        title: 'Khmer Tools',
+        no_selection: 'Please select text first',
+        success: 'Operation completed successfully',
+        error: 'An error occurred',
+      },
+      km: {
+        title: 'ការប្រើប្រាស់ខ្មែន',
+        no_selection: 'រើសអក្រិន្តជើងឡើយមក្នុន៍',
+        success: 'កាន់ការប្រើប្រាស់ត្រឹមនេះត្រូន្រី',
+        error: 'មានកំហួយការកែស្រួរក្នុងការប្រើប្រាស់',
+      },
+    };
+
+    let currentLanguage = 'en';
+
+    // Language toggle
+    document.getElementById('languageSelect').addEventListener('change', function() {
+      currentLanguage = this.value;
+      document.getElementById('statusLanguage').textContent =
+        currentLanguage === 'km' ? 'ភាសាខ្មែន' : 'English';
+    });
+
+    // Notification system
+    function showMessage(title, message, type = 'info') {
+      const container = document.createElement('div');
+      container.className = `message-box ${type}`;
+      container.innerHTML = `<strong>${texts[currentLanguage][title] || title}</strong>: ${message}`;
+
+      // Insert before status bar
+      const statusBar = document.querySelector('.status-bar');
+      statusBar.parentNode.insertBefore(container, statusBar);
+
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        if (container.parentNode) {
+          container.parentNode.removeChild(container);
+        }
+      }, 5000);
+    }
+
+    // Apply text alignment
+    function applyAlignment(alignment) {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        let method;
+        if (alignment === 'left') method = 'leftAlign';
+        else if (alignment === 'center') method = 'centerAlign';
+        else if (alignment === 'right') method = 'rightAlign';
+
+        if (window.khmerTools && window.khmerTools[method]) {
+          window.khmerTools[method](range);
+          showMessage('success', 'Text ' + alignment + '-aligned');
+        } else {
+          showMessage('error', 'Alignment method not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Apply justification
+    function applyJustification(type) {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.justifyFull) {
+          window.khmerTools.justifyFull(range);
+          showMessage('success', 'Text justified');
+        } else {
+          showMessage('error', 'Justification not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Add Khmer sentence ending
+    function addSentenceEnding() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.addSentenceEnding) {
+          window.khmerTools.addSentenceEnding(range);
+          showMessage('success', 'Sentence ending added');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Add Khmer paragraph ending
+    function addParagraphEnding() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.addParagraphEnding) {
+          window.khmerTools.addParagraphEnding(range);
+          showMessage('success', 'Paragraph ending added');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Add Khmer closing punctuation
+    function addClosing() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.addClosingPunctuation) {
+          window.khmerTools.addClosingPunctuation(range);
+          showMessage('success', 'Closing punctuation added');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Normalize punctuation
+    function normalizePunctuation() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.normalizePunctuation) {
+          window.khmerTools.normalizePunctuation(range);
+          showMessage('success', 'Punctuation normalized');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Clean whitespace
+    function cleanWhitespace() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.cleanWhitespace) {
+          window.khmerTools.cleanWhitespace(range);
+          showMessage('success', 'Whitespace cleaned');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Add word spacing
+    function addWordSpace() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.addWordSpacing) {
+          window.khmerTools.addWordSpacing(range);
+          showMessage('success', 'Word spacing added');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Remove word spacing
+    function removeWordSpace() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.removeWordSpacing) {
+          window.khmerTools.removeWordSpacing(range);
+          showMessage('success', 'Word spacing removed');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Make bold
+    function makeBold() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.makeBold) {
+          window.khmerTools.makeBold(range);
+          showMessage('success', 'Text set to bold');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Make italic
+    function makeItalic() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (window.khmerTools && window.khmerTools.makeItalic) {
+          window.khmerTools.makeItalic(range);
+          showMessage('success', 'Text set to italic');
+        } else {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Change font color
+    function changeFontColor() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        const color = prompt('Enter font color (RGB or name):');
+        if (color && window.khmerTools && window.khmerTools.changeFontColor) {
+          window.khmerTools.changeFontColor(range, color);
+          showMessage('success', 'Font color changed to: ' + color);
+        } else if (color) {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Change background color
+    function changeBgColor() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        const color = prompt('Enter background color (RGB or name):');
+        if (color && window.khmerTools && window.khmerTools.changeBackgroundColor) {
+          window.khmerTools.changeBackgroundColor(range, color);
+          showMessage('success', 'Background color changed to: ' + color);
+        } else if (color) {
+          showMessage('error', 'Function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Add hyperlink
+    function addHyperlink() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        const url = prompt('Enter hyperlink URL (must start with http:// or https://):');
+        if (url && (url.startsWith('http://') || url.startsWith('https://')) && window.khmerTools && window.khmerTools.addHyperlink) {
+          window.khmerTools.addHyperlink(range, url);
+          showMessage('success', 'Hyperlink added: ' + url);
+        } else if (url) {
+          showMessage('error', 'Please enter a valid URL');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Insert table dialog
+    function insertTable() {
+      const rows = prompt('Enter number of rows:');
+      const columns = prompt('Enter number of columns:');
+
+      if (rows && columns && !isNaN(rows) && !isNaN(columns) && parseInt(rows) > 0 && parseInt(columns) > 0) {
+        if (window.khmerTools && window.khmerTools.insertTableDialog) {
+          window.khmerTools.insertTableDialog(rows, columns);
+        } else {
+          showMessage('error', 'Table insertion not available');
+        }
+      } else {
+        showMessage('error', 'Please enter valid positive numbers');
+      }
+    }
+
+    // Delete table row
+    function deleteTableRow() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (range.getTable && window.khmerTools && window.khmerTools.deleteRow) {
+          window.khmerTools.deleteRow(range);
+          showMessage('success', 'Row deleted');
+        } else {
+          showMessage('error', 'No table in selection or function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Delete table column
+    function deleteTableColumn() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (range.getTable && window.khmerTools && window.khmerTools.deleteColumn) {
+          window.khmerTools.deleteColumn(range);
+          showMessage('success', 'Column deleted');
+        } else {
+          showMessage('error', 'No table in selection or function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Add table row
+    function addTableRow() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (range.getTable && window.khmerTools && window.khmerTools.addRow) {
+          window.khmerTools.addRow(range);
+          showMessage('success', 'Row added');
+        } else {
+          showMessage('error', 'No table in selection or function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Add table column
+    function addTableColumn() {
+      const range = window.khmerTools ? window.khmerTools.getCurrentSelection() : null;
+      if (range) {
+        if (range.getTable && window.khmerTools && window.khmerTools.addColumn) {
+          window.khmerTools.addColumn(range);
+          showMessage('success', 'Column added');
+        } else {
+          showMessage('error', 'No table in selection or function not available');
+        }
+      } else {
+        showMessage('error', texts[currentLanguage].no_selection);
+      }
+    }
+
+    // Convert digits
+    function convertDigits() {
+      const text = prompt('Enter text to convert digits:');
+      if (text && window.khmerTools && window.khmerTools.convertDigitsDialog) {
+        window.khmerTools.convertDigitsDialog();
+      } else if (text) {
+        showMessage('error', 'Function not available');
+      }
+    }
+
+    // Process Khmer text
+    function processKhmerText() {
+      const text = prompt('Enter Khmer text to process:');
+      if (text && window.khmerTools && window.khmerTools.processKhmerTextDialog) {
+        window.khmerTools.processKhmerTextDialog();
+      } else if (text) {
+        showMessage('error', 'Function not available');
+      }
+    }
+
+    // Show about dialog
+    function showAbout() {
+      const ui = DocumentApp.getUi();
+      ui.alert(
+        'About Khmer Tools',
+        'A Google Docs Editor Add-on for Khmer language processing.\n\n' +
+        'Version 1.0.0\n\n' +
+        'Features:\n' +
+        '- Khmer word segmentation\n' +
+        '- Punctuation handling (។, ៕, ៗ, ។ល។)\n' +
+        '- Digit conversion (Arabic ↔ Khmer)\n' +
+        '- Text cleanup and formatting\n' +
+        '- Table tools\n' +
+        '- Selection tools',
+        'OK'
+      );
+    }
+
+    // Initialize language on load
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedLang = localStorage.getItem('khmerToolsLanguage');
+      if (savedLang) {
+        currentLanguage = savedLang;
+        document.getElementById('languageSelect').value = savedLang;
+        document.getElementById('statusLanguage').textContent =
+          savedLang === 'km' ? 'ភាសាខ្មែន' : 'English';
+      }
+    });
+
+    // Save language preference
+    function saveLanguagePreference() {
+      localStorage.setItem('khmerToolsLanguage', currentLanguage);
+    }
+  </script>
+</body>
+</html>
